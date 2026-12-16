@@ -3,7 +3,7 @@ blueprint:
   description: Turn on a light when either of two occupancy or motion sensors detects presence. By Michele Pattaro 16/12/2026
   domain: automation
   source_url: https://github.com/home-assistant/core/blob/dev/homeassistant/components/automation/blueprints/motion_light.yaml
-  author: Home Assistant
+  author: Michele Pattaro
   input:
     occupancy_entity_1:
       name: First Occupancy / Motion Sensor
