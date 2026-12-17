@@ -1,9 +1,10 @@
 blueprint:
   name: Motion-activated Light (Two Occupancy Sensors)
-  description: Turn on a light when either of two occupancy or motion sensors detects presence. By Michele Pattaro 16/12/2026
+  description: Turn on a light when either of two occupancy or motion sensors detects
+    presence. By Michele Pattaro 16/12/2026
   domain: automation
-  source_url: https://github.com/home-assistant/core/blob/dev/homeassistant/components/automation/blueprints/motion_light.yaml
-  author: Michele Pattaro
+  source_url: https://github.com/pattarom/HA-mic_motion_light-blueprint/blob/main/mic_motion_light.yaml
+  author: Home Assistant
   input:
     occupancy_entity_1:
       name: First Occupancy / Motion Sensor
@@ -38,10 +39,8 @@ blueprint:
           min: 0
           max: 3600
           unit_of_measurement: seconds
-
 mode: restart
 max_exceeded: silent
-
 triggers:
   - trigger: state
     entity_id: !input occupancy_entity_1
@@ -51,22 +50,31 @@ triggers:
     entity_id: !input occupancy_entity_2
     from: 'off'
     to: 'on'
-
+#actions:
+#  - alias: Turn on the light
+#    action: light.turn_on
+#    target: !input light_target
+#  - alias: Wait until both sensors are off
+#    wait_template: >
+#      {{ is_state(occupancy_entity_1, 'off') and is_state(occupancy_entity_2, 'off') }}
+#  - alias: Wait the number of seconds that has been set
+#    delay: !input no_motion_wait
+#  - alias: Turn off the light
+#    action: light.turn_off
+#    target: !input light_target
 actions:
   - alias: Turn on the light
     action: light.turn_on
     target: !input light_target
-  - alias: Wait until the first sensor is off
+  - alias: Wait until first sensor is off
     wait_for_trigger:
       - trigger: state
         entity_id: !input occupancy_entity_1
-        from: 'on'
         to: 'off'
-  - alias: Wait until the second sensor is off
+  - alias: Wait until second sensor is off
     wait_for_trigger:
       - trigger: state
         entity_id: !input occupancy_entity_2
-        from: 'on'
         to: 'off'
   - alias: Wait the number of seconds that has been set
     delay: !input no_motion_wait
